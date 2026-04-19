@@ -17,6 +17,22 @@ This first iteration establishes:
 - A visible source folder for future code.
 - A task list to track implementation steps.
 
+## Current Status
+
+The project has successfully discovered the site and its `siteId` for "La Boutique 142b" but is currently blocked on Wix Stores API access due to 403 Permission Denied responses when using the current API key. This suggests the API key is not properly scoped for Stores even though it functions correctly for Sites.
+
+- `siteId`: `9f84a120-97e7-4bed-8015-cfe006d50209`
+- `query-sites-direct.js` → 200 OK
+- `get-catalog-version.js` → 403
+- `query-products-v3.js` → 403
+
+## Next Steps
+
+1. Investigate API key permissions in Wix API Keys Manager to ensure Stores permissions are properly assigned.
+2. Consider switching to OAuth or app installation with correct permissions if API key approach continues to fail.
+3. Implement proper error handling and logging for API failures in the control layer.
+4. Add detailed usage examples once Stores API access is confirmed.
+
 ## Technical Stack
 
 **Runtime:** Node.js (v20+)
@@ -34,13 +50,6 @@ AgentWixAPI/
 │   └── index.js (main entry)
 └── package.json (next)
 ```
-
-## Next Steps
-
-1. Add package.json and dependencies.
-2. Add the Wix connection/auth layer.
-3. Implement the first command or service wrapper.
-4. Add examples and verification steps.
 
 ## Notes
 
